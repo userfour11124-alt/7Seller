@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            
+            /* ЗАМЕНИ 'твой_файл.jpg' НА НАЗВАНИЕ СВОЕЙ КАРТИНКИ */
+            background-image:linear-gradient(rgba(0, 0, 0, 0.6), rgba(0,  0, 0, 0.6)), url('fon.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .header {
+            background: #25221B; /* Цвет полоски сверху */
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 25px;
+            border-bottom: 2px solid #ddd;
+            font-size: 25px;
+            background-image: url('rmp.jpg');
+          
+        }
+
+        .nav-bar {
+            background: rgba(100, 100, 100, 0.9); /* Полупрозрачный фон для меню */
+            padding: 10px 25px;
+            display: flex;
+            gap: 23px;
+             border-bottom: 2px #000;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.6), rgba(0,  0, 0, 0.6)), url('rmp.jpg');
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #E52B50;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        
+        .btn {
+        background-image: url('i.jpg');
+          
+        }
+        
+        @font-face {
+    font-family: 'MyCustomFont';
+    src: url('my.ttf');
+}
+
+.custom-logo {
+    font-family: 'MyCustomFont', sans-serif !important;
+    color: #E52;
+    font-size: 32px; /* подправь размер под себя */
+}
+
+.custom-logo {
+    font-family: 'MyCustomFont', sans-serif !important;
+    color: #E52B50;
+    font-size: 32px;
+    font-weight: bold;
+    
+    /* Эффект постоянного свечения (неон) */
+    text-shadow: 
+        0 0 5px #E52B50, 
+        0 0 10px #E52B50, 
+        0 0 20px #ff4d6d;
+}
+
+/* Добавь это свойство в .custom-logo */
+.custom-logo {
+    animation: pulse-glow 2s infinite alternate;
+}
+
+/* Сама анимация пульсации */
+@keyframes pulse-glow {
+    from {
+        text-shadow: 0 0 5px #E52B50, 0 0 10px #E52B50;
+    }
+    to {
+        text-shadow: 0 0 10px #E52B50, 0 0 25px #E52B50, 0 0 35px #ff4d6d;
+    }
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #E52B50; /* Цвет как у 7Sell */
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s; /* Чтобы плавно подсвечивалась */
+    
+    /* Постоянное свечение кружка */
+    box-shadow: 0 0 10px rgba(229, 43, 80, 0.5);
+}
+
+.profile-icon {
+    width: 24px;
+    height: 24px;
+    fill: #E52B50; /* Цвет иконки */
+}
+
+/* Эффект при наведении курсора */
+.profile-link:hover {
+    background-color: rgba(229, 43, 80, 0.1);
+    box-shadow: 0 0 20px #E52B50;
+    transform: scale(1.05); /* Кнопка чуть увеличится при нажатии */
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1; /* Чтобы поиск занимал свободное место */
+    max-width: 500px; /* Ограничим ширину, чтобы не растягивался на весь экран */
+    margin: 0 30px; /* Отступы от логотипа и профиля */
+    margin-top: 15px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px 10px 45px;
+    background: rgba(255, 255, 255, 0.05); /* Полупрозрачный фон */
+    border: 1px solid rgba(229, 43, 80, 0.3); /* Тонкая рамка в цвет логотипа */
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Эффект при клике на поиск */
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #E52B50;
+    box-shadow: 0 0 15px rgba(229, 43, 80, 0.4); /* Неоновое свечение */
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    fill: rgba(255, 255, 255, 0.7); /* Тусклая лупа */
+    transition: 0.3s;
+}
+
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active {
+    background-color: #E52B50;
+    transform: scale(1.2);
+}
+
+
+/* Лупа становится ярче при фокусе */
+.search-input:focus + .search-icon {
+    fill: #E52B50;
+}
+
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Уходит на самый задний план */
+    background: #0f0f13; /* Твой темно-темно серый фон */
+}
+
+.main-banner {
+    width: 100%;            /* Растягиваем контейнер на всю ширину */
+    height: 400px;          /* Или любая высота, которая тебе нужна */
+    position: relative;     /* Чтобы текст внутри не улетал */
+    overflow: hidden;       /* Обрезаем всё, что вылезает за границы */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 35px;
+    margin-top: 20px;
+}
+
+.full-img {
+    width: 100%;            /* Растягиваем по ширине */
+    height: 50%;           /* Растягиваем по высоте */
+    
+    /* ВОТ ЭТО ГЛАВНОЕ: */
+    object-fit: cover;      /* Картинка заполнит всё пространство без искажений, лишнее просто обрежется */
+    
+    position: absolute;     /* Уводим её на задний план */
+    top: 0;
+    left: 0;
+    z-index: 1;             /* Слой под текстом */
+}
+
+.banner-overlay {
+    position: relative;
+    z-index: 2;             /* Слой над картинкой */
+    color: white;
+    text-align: center;
+    text-shadow: 0 0 15px #ff0000; /* Наш красный неон для читаемости */
+}
+
+.hit-sales {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.0);;
+    max-width: 800px; /* Ограничиваем общую ширину, чтобы не было "очень больших пределов" */
+    margin: 0 auto;   /* Центрируем весь блок на странице */
+}
+
+.hit-title {
+    color: #fff;
+    text-align: center;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #E52B50;
+}
+
+.hit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ровно две колонки */
+    gap: 15px; /* Расстояние между блоками */
+}
+
+.hit-card {
+    background: #1a1a1a;
+    border-radius: 15px; /* Закругленные края */
+    overflow: hidden;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.hit-card:hover {
+    border-color: #E52B50;
+    box-shadow: 0 0 15px rgba(229, 43, 80, 0.3);
+}
+
+.hit-img {
+    width: 100%;
+    height: 120px; /* Фиксированная высота фото, чтобы блоки были компактными */
+}
+
+.hit-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Растягивает фото на весь блок без искажений */
+}
+
+.hit-info {
+    padding: 10px;
+    text-align: center;
+}
+
+.hit-info h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-family: sans-serif;
+}
+
+.hit-buy {
+    display: block;
+    background: #E52B50;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hit-buy:hover {
+    background: #ff1a4a;
+}
+
+/* Адаптив для совсем маленьких экранов */
+@media (max-width: 400px) {
+    .hit-grid {
+        gap: 10px;
+    }
+    .hit-title {
+        font-size: 20px;
+        color: #E52B50;
+    }
+}
+
+
+        
+    </style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+
+    <div class="header">
+    <div class="custom-logo">7Sell</div>
+    <a href="reg.html" class="profile-link">
+    <svg viewBox="0 0 24 24" class="profile-icon">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </svg>
+</a>
+
+</div>
+
+
+    <div class="nav-bar">
+        <a href="games.html" class="nav-item">Игры</a>
+        <a href="premium.html" class="nav-item">Подписки</a>
+        <a href="#" class="nav-item">Донат</a>
+        <a href="#" class="nav-item">Услуги</a>
+    </div>
+
+
+<div class="search-container">
+    <input type="text" class="search-input" placeholder="Поиск игр, подписок, услуг...">
+    <svg class="search-icon" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </svg>
+</div>
+
+
+
+<section class="hit-sales">
+    <h2 class="hit-title">ХИТ ПРОДАЖ</h2>
+    
+    <div class="hit-grid">
+        <div class="hit-card">
+            <div class="hit-img">
+                <img src="pbg.jpg" alt="Game 1">
+            </div>
+            <div class="hit-info">
+                <h3>PUBG Mobile</h3>
+                <a href="#" class="hit-buy">КУПИТЬ</a>
+            </div>
+        </div>
+
+        <div class="hit-card">
+            <div class="hit-img">
+                <img src="bs.jpg" alt="Game 2">
+            </div>
+            <div class="hit-info">
+                <h3>Free Fire</h3>
+                <a href="#" class="hit-buy">КУПИТЬ</a>
+            </div>
+        </div>
+
+        <div class="hit-card">
+            <div class="hit-img">
+                <img src="fc.jpg" alt="Game 3">
+            </div>
+            <div class="hit-info">
+                <h3>FC Mobile</h3>
+                <a href="#" class="hit-buy">КУПИТЬ</a>
+            </div>
+        </div>
+
+        <div class="hit-card">
+            <div class="hit-img">
+                <img src="ff.jpg" alt="Game 4">
+            </div>
+            <div class="hit-info">
+                <h3>Brawl Stars</h3>
+                <a href="#" class="hit-buy">КУПИТЬ</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+    
+    <script>
+      
+
+      
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+// Подстраиваем размер под экран
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Создаем частицу
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1; // Размер частицы
+        this.speedY = Math.random() * 1 + 0.5; // Скорость падения
+        this.opacity = Math.random() * 0.5 + 0.1;
+    }
+
+    update() {
+        this.y += this.speedY;
+        if (this.y > canvas.height) {
+            this.y = -10;
+            this.x = Math.random() * canvas.width;
+        }
+    }
+
+    draw() {
+        ctx.fillStyle = `rgba(229, 43, 80, ${this.opacity})`; // Твой фирменный цвет #E52B50
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function init() {
+    for (let i = 0; i < 100; i++) {
+        particles.push(new Particle());
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let i;
+        let slides = document.getElementsByClassName("carousel-slide");
+        let dots = document.getElementsByClassName("dot");
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.opacity = "0"; // Скрываем все слайды
+            slides[i].classList.remove('active'); // Удаляем активный класс
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) { slideIndex = 1 }
+        for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+        slides[slideIndex - 1].style.opacity = "1"; // Показываем текущий слайд
+        slides[slideIndex - 1].classList.add('active'); // Добавляем активный класс
+        dots[slideIndex - 1].className += " active";
+        setTimeout(showSlides, 5000); // Меняем слайд каждые 5 секунд (5000 мс)
+    }
+
+    // Функция для переключения по клику на точки
+    function currentSlide(n) {
+        let i;
+        let slides = document.getElementsByClassName("carousel-slide");
+        let dots = document.getElementsByClassName("dot");
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.opacity = "0";
+            slides[i].classList.remove('active');
+        }
+        for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+        slideIndex = n; // Устанавливаем текущий индекс
+        slides[slideIndex - 1].style.opacity = "1";
+        slides[slideIndex - 1].classList.add('active');
+        dots[slideIndex - 1].className += " active";
+    }
+
+</script>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+
+</body>
+</html>

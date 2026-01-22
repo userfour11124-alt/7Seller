@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7Sell - Все игры</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<style>.catalog-header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.glow-text {
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 0 15px #E52B50;
+    margin-bottom: 20px;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* Кнопки фильтра */
+.category-filter {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    border-color: #E52B50;
+    background: rgba(229, 43, 80, 0.1);
+}
+
+/* Сетка каталога */
+.games-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки как на скрине */
+    gap: 15px;
+    padding: 10px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.game-item {
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #222;
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.game-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+.game-name {
+    color: #fff;
+    padding: 10px 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.view-btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid #E52B50;
+    color: #E52B50;
+    text-decoration: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background: #E52B50;
+    color: #fff;
+}
+
+.logo {
+  color: #E52B50;
+}
+
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Уходит на самый задний план */
+    background: #0f0f13; /* Твой темно-темно серый фон */
+}
+
+/* Стили для ссылок в меню */
+.menu-link {
+    text-decoration: none; /* Убирает подчеркивание */
+    color: #E52B50;        /* Тот самый красный цвет как на скрине */
+    font-weight: bold;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin: 0 10px;
+    transition: 0.3s;
+    text-shadow: 0 0 5px rgba(229, 43, 80, 0.5); /* Легкое свечение */
+    margin-top: 20px;
+}
+
+/* Эффект при наведении */
+.menu-link:hover {
+    color: #fff; /* При наведении становится белым */
+    text-shadow: 0 0 10px #E52B50, 0 0 20px #E52B50; /* Яркий неон */
+}
+
+/* Стиль для активной страницы (чтобы было видно, что мы в ИГРАХ) */
+.menu-link.active {
+    color: #fff;
+    border-bottom: 2px solid #E52B50;
+    padding-bottom: 5px;
+}
+
+.mini-games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 в ряд на телефоне */
+    gap: 10px;
+    padding: 10px;
+}
+
+.mini-card {
+    background: #1a1a1a;
+    border-radius: 5px; /* Как на твоем скриншоте */
+    overflow: hidden;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+.mini-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Делает карточку квадратной */
+}
+
+.mini-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполняет квадрат без искажений */
+}
+
+.mini-name {
+    color: #fff;
+    font-size: 12px;
+    padding: 5px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+
+/* На больших экранах (ПК) сделаем 6 карточек в ряд */
+@media (min-width: 768px) {
+    .mini-games-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+    }
+    .mini-name {
+        font-size: 14px;
+    }
+}
+
+
+</style>
+<body style="background-color: #000; color: #fff; font-family: sans-serif;">
+
+
+    <nav class="main-nav">
+    <a href="index.html" class="menu-link">ГЛАВНАЯ</a>
+    <a href="#" class="menu-link">ПОДПИСКИ</a>
+    <a href="#" class="menu-link">ДОНАТ</a>
+    <a href="#" class="menu-link">УСЛУГИ</a>
+</nav>
+
+
+        </main>
+<div class="catalog-header">
+    <h1 class="glow-text">КАТАЛОГ ИГР</h1>
+  
+</div>
+
+<div class="category-filter">
+    <button class="filter-btn active" data-filter="all">ВСЕ</button>
+    <button class="filter-btn" data-filter="mobile">МОБИЛЬНЫЕ</button>
+    <button class="filter-btn" data-filter="pc">ПК</button>
+</div>
+
+<div class="mini-games-grid">
+    <div class="mini-card" data-category="mobile">
+        <img src="pbg.jpg">
+        <div class="mini-name">PUBG</div>
+    </div>
+    <div class="mini-card" data-category="pc">
+        <img src="ff.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+        <div class="mini-card" data-category="pc">
+        <img src="ff.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+        <div class="mini-card" data-category="pc">
+        <img src="bs.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+        <div class="mini-card" data-category="pc">
+        <img src="fc.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+        <div class="mini-card" data-category="pc">
+        <img src="fc.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+        <div class="mini-card" data-category="pc">
+        <img src="fc.jpg">
+        <div class="mini-name">Dota 2</div>
+    </div>
+</div>
+
+
+    </div>
+
+<script>
+
+  
+document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        // Сначала убираем активный класс у всех кнопок
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active'); // Добавляем нажатой кнопке
+
+        const category = this.getAttribute('data-filter');
+        const cards = document.querySelectorAll('.mini-card');
+
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'flex'; // Показываем
+            } else {
+                card.style.display = 'none'; // Скрываем
+            }
+        });
+    });
+});
+</script>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+
+</body>
+</html>
+
